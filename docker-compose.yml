@@ -1,0 +1,16 @@
+services:
+  secure-notes:
+    build: .
+    image: secure-notes-go:1.0.0
+    container_name: secure-notes-go
+    ports:
+      - "127.0.0.1:8084:8080"
+    environment:
+      LAB12_PASSWORD: ${LAB12_PASSWORD:?Set LAB12_PASSWORD in your environment}
+      ADDR: 0.0.0.0:8080
+      DATA_DIR: /app/data
+    volumes:
+      - notes-data:/app/data
+    restart: unless-stopped
+volumes:
+  notes-data:

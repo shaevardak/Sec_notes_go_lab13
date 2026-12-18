@@ -1,0 +1,9 @@
+.env
+*.db
+*.db-shm
+*.db-wal
+/data/*
+!/data/.gitkeep
+/bin/
+*.exe
+*.log
